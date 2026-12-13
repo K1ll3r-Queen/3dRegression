@@ -156,4 +156,4 @@ MIT. See [LICENSE](LICENSE).
 
 ## Author
 
-<!-- Your name and contact details -->
+K1ll3r-Queen
