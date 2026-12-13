@@ -49,7 +49,7 @@ pip install kup3d
 Or the latest version directly from GitHub:
 
 ```bash
-pip install git+https://github.com/YOUR_USERNAME/3dRegression.git
+pip install git+https://github.com/K1ll3r-Queen/3dRegression.git
 ```
 
 Dependencies (numpy, scipy, scikit-learn) are installed automatically.
