@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "YOUR NAME" }]
+authors = [{ name = "K1ll3r-Queen" }]
 keywords = ["regression", "machine learning", "tabular", "nearest neighbors"]
 dependencies = ["numpy", "scipy", "scikit-learn"]
 classifiers = [
@@ -19,7 +19,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/YOUR_USERNAME/3dRegression"
+Homepage = "https://github.com/K1ll3r-Queen/3dRegression"
 
 [tool.setuptools.packages.find]
 where = ["src"]
