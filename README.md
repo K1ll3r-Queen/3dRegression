@@ -91,7 +91,7 @@ model.n_cubes_      # Multi Cube only: the number of cubes it chose
 
 ## Results
 
-The models were tested on **35 real datasets** from **OpenML-CTR23**, a benchmark suite researchers use to evaluate regression methods. All models were tuned with the same budget (random search), and hyperparameters were selected on a validation split taken from the training data.
+The models were tested on **34 real datasets** from **OpenML-CTR23**, a benchmark suite researchers use to evaluate regression methods. All models were tuned with the same budget (random search), and hyperparameters were selected on a validation split taken from the training data.
 
 | Model | Average rank (1 = best) | Datasets won |
 |---|---|---|
