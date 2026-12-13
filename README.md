@@ -6,10 +6,8 @@ The project contains two models:
 
 | Model | When to use it |
 |---|---|
-| **Fast Cube** (`HizliKupModeli`, alias `FastCube`) | Data where a few features dominate and relationships are smooth and gradual. A single 3D cube, so it can be fully visualized. |
-| **Multi Cube** (`CokKupModeli`, alias `MultiCube`) | Data where many features are roughly equally important. Arrows are distributed across several 3D cubes, and each cube can still be visualized. |
-
-> The code, parameter names and comments are in Turkish. Short translations of the parameters are given in the [Parameters](#parameters) table below.
+| **Fast Cube** (`FastCube`) | Data where a few features dominate and relationships are smooth and gradual. A single 3D cube, so it can be fully visualized. |
+| **Multi Cube** (`MultiCube`) | Data where many features are roughly equally important. Arrows are distributed across several 3D cubes, and each cube can still be visualized. |
 
 ---
 
@@ -51,7 +49,7 @@ pip install kup3d
 Or the latest version directly from GitHub:
 
 ```bash
-pip install git+https://github.com/YOUR_USERNAME/3dReggresion.git
+pip install git+https://github.com/YOUR_USERNAME/3dRegression.git
 ```
 
 Dependencies (numpy, scipy, scikit-learn) are installed automatically.
@@ -61,7 +59,7 @@ Dependencies (numpy, scipy, scikit-learn) are installed automatically.
 Same interface as scikit-learn: train with `fit`, predict with `predict`.
 
 ```python
-from kup3d import FastCube, MultiCube   # Turkish names: HizliKupModeli, CokKupModeli
+from kup3d import FastCube, MultiCube
 
 model = FastCube()                      # or: MultiCube()
 model.fit(X_train, y_train)
@@ -74,13 +72,22 @@ The data must be fully numeric with no missing values. Encode text columns first
 
 | Parameter | Model | Default | Meaning |
 |---|---|---|---|
-| `kup_sayisi` | Fast Cube | 1 | Number of cubes in the ensemble (3–5 is usually enough) |
-| `topluluk` | Multi Cube | 1 | Number of cube spaces in the ensemble |
-| `kup_adaylari` | Multi Cube | (1, 2, 3, 4) | Cube counts the model tries |
+| `n_cubes` | Fast Cube | 1 | Number of cubes in the ensemble (3–5 is usually enough) |
+| `n_ensemble` | Multi Cube | 1 | Number of cube spaces in the ensemble |
+| `cube_options` | Multi Cube | (1, 2, 3, 4) | Cube counts the model tries |
 | `k` | both | 12 | Number of neighbors used for prediction |
-| `egri` | both | 1.5 | Softness of the S-curve |
-| `ornek` | both | 300 | Number of rows used to learn the weights |
-| `dogrusal_temel` | both | True | Learn the overall trend with a linear model first |
+| `curve` | both | 1.5 | Softness of the S-curve |
+| `n_samples` | both | 300 | Number of rows used to learn the weights |
+| `linear_base` | both | True | Learn the overall trend with a linear model first |
+| `feature_fraction` | both | 0.7 | Share of features each ensemble member sees |
+
+After fitting, you can inspect the model:
+
+```python
+model.importance_   # normalized importance of each feature (largest = 1)
+model.trust_        # how much of the cube correction is used (0 to 1)
+model.n_cubes_      # Multi Cube only: the number of cubes it chose
+```
 
 ## Results
 
@@ -97,7 +104,7 @@ The models were tested on **35 real datasets** from **OpenML-CTR23**, a benchmar
 
 Datasets where Multi Cube came first include **kin8nm** (robot arm kinematics, R² 0.816 vs. 0.771 for the best competitor), **sarcos** (robot arm dynamics), **space_ga** (US county election data), **pumadyn32nh** and **naval_propulsion_plant** (ship engine).
 
-**Test conditions:** The short test mode was used: 2 folds per dataset, 5 tuning trials per model and at most 5,000 training rows. The folds are not the official OpenML splits; they were created with a fixed seed (`random_state=0`), and all models were compared on the same folds. See `gercek_test.py` to reproduce the test.
+**Test conditions:** The short test mode was used: 2 folds per dataset, 5 tuning trials per model and at most 5,000 training rows. The folds are not the official OpenML splits; they were created with a fixed seed (`random_state=0`), and all models were compared on the same folds. See `benchmark.py` to reproduce the test.
 
 ### Strengths and weaknesses
 
@@ -117,23 +124,23 @@ Datasets where Multi Cube came first include **kin8nm** (robot arm kinematics, R
 
 ```bash
 pip install kup3d openml xgboost lightgbm pandas matplotlib
-python gercek_test.py --hizli     # short test (about 1 hour)
-python gercek_test.py             # full test (several hours)
+python benchmark.py --quick      # short test (about 1 hour)
+python benchmark.py              # full test (several hours)
 ```
 
 If the program is interrupted, run the same command again and it resumes where it stopped. To rerun a single model:
 
 ```bash
-python gercek_test.py --hizli --yeniden "Hızlı Küp"
+python benchmark.py --quick --rerun "Fast Cube"
 ```
 
 ## Files
 
 | File | Contents |
 |---|---|
-| `src/kup3d/hizli_kup.py` | Fast Cube model (one cube, 3D) |
-| `src/kup3d/cok_kup.py` | Multi Cube model (several 3D cubes) |
-| `gercek_test.py` | Benchmark on OpenML-CTR23 |
+| `src/kup3d/fast_cube.py` | Fast Cube model (one cube, 3D) |
+| `src/kup3d/multi_cube.py` | Multi Cube model (several 3D cubes) |
+| `benchmark.py` | Benchmark on OpenML-CTR23 |
 | `pyproject.toml` | Package settings for `pip install` |
 
 ## Roadmap
