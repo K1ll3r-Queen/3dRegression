@@ -101,6 +101,7 @@ The models were tested on **35 real datasets** from **OpenML-CTR23**, a benchmar
 | LightGBM | 3.37 | 2 |
 | **Fast Cube** | **4.07** | **1** |
 | Linear (Ridge) | 5.37 | 1 |
+(worked on 34 data sets)
 
 Datasets where Multi Cube came first include **kin8nm** (robot arm kinematics, R² 0.816 vs. 0.771 for the best competitor), **sarcos** (robot arm dynamics), **space_ga** (US county election data), **pumadyn32nh** and **naval_propulsion_plant** (ship engine).
 
